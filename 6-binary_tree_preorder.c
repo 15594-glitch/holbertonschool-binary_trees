@@ -1,18 +1,16 @@
 #include "binary_trees.h"
 
 /**
- * binary_tree_is_root - Checks if a given node is a root
- * @node: Pointer to the node to check
- *
- * Return: 1 if node is a root, otherwise 0
+ * binary_tree_preorder - Traverses a binary tree using pre-order traversal
+ * @tree: Pointer to the root node of the tree to traverse
+ * @func: Pointer to a function to call for each node
  */
-int binary_tree_is_root(const binary_tree_t *node)
+void binary_tree_preorder(const binary_tree_t *tree, void (*func)(int))
 {
-	if (node == NULL)
-		return (0);
+	if (tree == NULL || func == NULL)
+		return;
 
-	if (node->parent == NULL)
-		return (1);
-
-	return (0);
+	func(tree->n);
+	binary_tree_preorder(tree->left, func);
+	binary_tree_preorder(tree->right, func);
 }
