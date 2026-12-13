@@ -16,12 +16,3 @@ int binary_tree_is_leaf(const binary_tree_t *node)
 
 	return (0);
 }
-void binary_tree_delete(binary_tree_t *tree)
-{
-	if (tree == NULL)
-		return;
-
-	binary_tree_delete(tree->left);
-	binary_tree_delete(tree->right);
-	free(tree);
-}
